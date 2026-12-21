@@ -14,15 +14,15 @@ on:
 jobs:
   verify:
     if: ${{ github.event_name != 'workflow_dispatch' || !inputs.tag }}
-    uses: qlik-oss/qlik-cloud-monitoring-app-workflows/.github/workflows/comment_checklist_pr.yml@v1.0.0
+    uses: qlik-oss/qlik-cloud-monitoring-app-workflows/.github/workflows/comment_checklist_pr.yml@v1.1.0
     permissions:
       contents: write
       pull-requests: write
     secrets: inherit
 
   unbuild:
-    if: ${{ github.event_name != 'workflow_dispatch' || !inputs.tag }}
-    uses: qlik-oss/qlik-cloud-monitoring-app-workflows/.github/workflows/unbuild_app.yml@v1.0.0
+    if: ${{ github.actor != 'dependabot[bot]' && github.event.pull_request.user.login != 'dependabot[bot]' && (github.event_name != 'workflow_dispatch' || !inputs.tag) }}
+    uses: qlik-oss/qlik-cloud-monitoring-app-workflows/.github/workflows/unbuild_app.yml@v1.1.0
     permissions:
       contents: write
       pull-requests: read
@@ -30,7 +30,7 @@ jobs:
 
   create-release:
     if: ${{ github.event_name == 'workflow_dispatch' && inputs.tag }}
-    uses: qlik-oss/qlik-cloud-monitoring-app-workflows/.github/workflows/draft_release_on_main.yml@v1.0.0
+    uses: qlik-oss/qlik-cloud-monitoring-app-workflows/.github/workflows/draft_release_on_main.yml@v1.1.0
     with:
       tag: ${{ inputs.tag }}
     permissions:
